@@ -1,17 +1,48 @@
-- name: Docker compose up
-  docker_compose:
-    project_src: "{{ app_directory }}/docker"
-    state: present
-    build: true
-
-- name: Composer cache clear
-  shell:
-    cmd: docker-compose exec backend bash -l -c "php bin/console cache:clear"
+- name: Ensure containers are running
+  command:
+    cmd: docker compose up -d --remove-orphans
     chdir: "{{ app_directory }}/docker"
+  register: compose_up
+  changed_when: >-
+    ('Started' in compose_up.stderr) or
+    ('Created' in compose_up.stderr) or
+    ('Recreated' in compose_up.stderr)
 
-- name: Composer migration
-  shell:
-    cmd: docker-compose exec backend bash -l -c "php bin/console doctrine:migration:migrate --no-interaction"
+- name: Wait for the database to accept connections
+  command:
+    cmd: docker compose exec -T mariadb mariadb-admin ping --silent
     chdir: "{{ app_directory }}/docker"
+  register: db_ping
+  until: db_ping.rc == 0
+  retries: 30
+  delay: 2
+  changed_when: false
+
+# Removed rather than cache:clear: the old compiled container may reference classes that the
+# new vendor no longer has, and cache:clear would boot on it. Must run before any console command.
+- name: Remove the Symfony prod cache
+  command:
+    cmd: docker compose exec -T backend rm -rf var/cache/prod
+    chdir: "{{ app_directory }}/docker"
+  changed_when: true
+
+- name: Warm up the Symfony cache
+  command:
+    cmd: docker compose exec -T backend php bin/console cache:warmup
+    chdir: "{{ app_directory }}/docker"
+  changed_when: true
+
+- name: Run database migrations
+  command:
+    cmd: docker compose exec -T backend php bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration
+    chdir: "{{ app_directory }}/docker"
+  register: migrate
+  changed_when: "'No migrations to execute' not in migrate.stdout"
+
+- name: Restart backend to reload code (opcache) on the fresh cache
+  command:
+    cmd: docker compose restart backend
+    chdir: "{{ app_directory }}/docker"
+  changed_when: true
 
 # todo if first deployment create first user with command

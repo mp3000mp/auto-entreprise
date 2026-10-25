@@ -4,11 +4,32 @@
   become_user: "{{ maintainer_user }}"
   vars_files:
     - vars.yml
+  pre_tasks:
+    # The vendor/ and dist/ shipped below are always those of the working copy, never a stale build.
+    - name: Build backend vendor and frontend dist locally
+      command:
+        cmd: "./local_build.sh {{ build_targets | join(' ') }}"
+        chdir: "{{ playbook_dir }}"
+      vars:
+        build_targets: >-
+          {{ ['backend', 'frontend']
+             | select('in', ansible_run_tags + (['backend', 'frontend'] if 'all' in ansible_run_tags else []))
+             | reject('in', ansible_skip_tags) | list }}
+      delegate_to: localhost
+      become: false
+      run_once: true
+      changed_when: true
+      tags: [backend, frontend]
   roles:
 #    - files
-#    - docker
-    - deploy_back
-    - deploy_front
-#    - apache
+    - role: docker
+      tags: [infra]
+    - role: infra
+      tags: [infra]
+    - role: deploy_back
+      tags: [backend]
+    - role: deploy_front
+      tags: [frontend]
 #    - backup
-#    - launch
+    - role: launch
+      tags: [backend]

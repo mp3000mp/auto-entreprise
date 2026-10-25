@@ -1,8 +1,8 @@
-# todo composer install --no-dev
+# Sources come from build/backend, prepared by local_build.sh (vendor without dev dependencies).
 - name: Rsync backend directories
   synchronize:
     delete: true
-    src: '{{ playbook_dir }}/../../backend/{{ item }}'
+    src: '{{ playbook_dir }}/build/backend/{{ item }}'
     dest: "{{ app_directory }}/backend/"
     recursive: true
     rsync_opts:
@@ -19,16 +19,17 @@
     - 'translations'
     - 'vendor'
 
-- name: Remove backendfiles
+- name: Remove backend files
   file:
     state: absent
     path: "{{ app_directory }}/backend/{{ item }}"
   loop:
     - 'bin/phpunit'
+    - 'config/reference.php'
 
 - name: Deploy backend files
   copy:
-    src: '{{ playbook_dir }}/../../backend/{{ item }}'
+    src: '{{ playbook_dir }}/build/backend/{{ item }}'
     dest: "{{ app_directory }}/backend/"
     owner: "{{ maintainer_user }}"
     group: "{{ maintainer_user }}"

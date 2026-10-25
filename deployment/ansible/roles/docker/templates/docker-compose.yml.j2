@@ -1,8 +1,7 @@
-version: '3'
-
 services:
   mariadb:
     image: mariadb:11.4
+    restart: unless-stopped
     user: "1000:1000"
     environment:
       MARIADB_ROOT_PASSWORD: "$MARIADB_ROOT_PASSWORD"
@@ -15,7 +14,10 @@ services:
       - ./mariadb/log:/var/log/mysql
 
   backend:
-    build: backend
+    build:
+      context: backend
+      target: prod
+    restart: unless-stopped
     ports:
       - "{{ back_proxy_port }}:80"
     volumes:

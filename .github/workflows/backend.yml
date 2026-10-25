@@ -17,15 +17,18 @@ jobs:
 
     env:
       DIRECTORY: ./backend
+      DB_USER: user1
+      DB_PASSWORD: password1
+      DB_NAME: auto_entreprise_test
 
     steps:
       - name: Start MariaDB
         run: |
           docker run -d --name mariadb_test \
             -e MARIADB_ROOT_PASSWORD=secret \
-            -e MARIADB_USER=user1 \
-            -e MARIADB_PASSWORD=password1 \
-            -e MARIADB_DATABASE=auto_entreprise_test \
+            -e MARIADB_USER=${{ env.DB_USER }} \
+            -e MARIADB_PASSWORD=${{ env.DB_PASSWORD }} \
+            -e MARIADB_DATABASE=${{ env.DB_NAME }} \
             -p 3306:3306 \
             mariadb:11.4 \
             --innodb-use-native-aio=0
@@ -38,10 +41,10 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.4'
+          php-version: '8.5'
           extensions: ctype, iconv, mbstring, intl, pdo_sqlite, mysql
           tools: composer:v2
-          coverage: xdebug
+          coverage: pcov
 
       - name: Cache Composer dependencies
         uses: actions/cache@v4
@@ -70,23 +73,23 @@ jobs:
         working-directory: ${{ env.DIRECTORY }}
         run: php bin/console doc:database:create --if-not-exists --no-interaction -e test
         env:
-          DATABASE_URL: mysql://user1:password1@mariadb_test:3306/auto_entreprise_test?serverVersion=mariadb-11.4.0
+          DATABASE_URL: mysql://${{ env.DB_USER }}:${{ env.DB_PASSWORD }}@mariadb_test:3306/${{ env.DB_NAME }}?serverVersion=mariadb-11.4.0
 
       - name: Migrate database
         working-directory: ${{ env.DIRECTORY }}
         run: php bin/console doc:mig:mig --no-interaction -e test
         env:
-          DATABASE_URL: mysql://user1:password1@mariadb_test:3306/auto_entreprise_test?serverVersion=mariadb-11.4.0
+          DATABASE_URL: mysql://${{ env.DB_USER }}:${{ env.DB_PASSWORD }}@mariadb_test:3306/${{ env.DB_NAME }}?serverVersion=mariadb-11.4.0
 
       - name: Exec tests
         working-directory: ${{ env.DIRECTORY }}
         run: composer tuci
         env:
-          DATABASE_URL: mysql://user1:password1@mariadb_test:3306/auto_entreprise_test?serverVersion=mariadb-11.4.0
+          DATABASE_URL: mysql://${{ env.DB_USER }}:${{ env.DB_PASSWORD }}@mariadb_test:3306/${{ env.DB_NAME }}?serverVersion=mariadb-11.4.0
 
       - name: Upload coverage reports to Codecov
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v5
         with:
-          file: ${{ format('{0}/coverage.xml', env.DIRECTORY) }}
+          files: ${{ format('{0}/coverage.xml', env.DIRECTORY) }}
           flags: backend
           token: ${{ secrets.CODECOV_TOKEN }}

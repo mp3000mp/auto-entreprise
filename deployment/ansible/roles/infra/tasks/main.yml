@@ -1,0 +1,15 @@
+- name: Pull images (mariadb patches)
+  shell:
+    cmd: docker compose pull mariadb
+    chdir: "{{ app_directory }}/docker"
+
+- name: Build backend image (pull latest PHP patch)
+  shell:
+    cmd: docker compose build --pull backend
+    chdir: "{{ app_directory }}/docker"
+
+# force-recreate so that bind-mounted files (php.ini, vhost) are reloaded
+- name: Docker compose up
+  shell:
+    cmd: docker compose up -d --force-recreate
+    chdir: "{{ app_directory }}/docker"

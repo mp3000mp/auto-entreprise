@@ -1,4 +1,4 @@
-FROM php:8.4-apache
+FROM php:8.5-apache AS base
 
 # install utilities
 RUN apt update \
@@ -20,6 +20,17 @@ RUN a2enmod rewrite \
     && echo "ServerName localhost" >> /etc/apache2/apache2.conf \
     && echo 'alias ll="ls -la"' >> ~/.bashrc
 
+WORKDIR /var/www/html
+
+# dev: coverage
+FROM base AS dev
+
+RUN pecl install pcov \
+    && docker-php-ext-enable pcov
+
 USER 1000:1000
 
-WORKDIR /var/www/html
+# prod (default target)
+FROM base AS prod
+
+USER 1000:1000

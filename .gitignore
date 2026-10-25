@@ -9,6 +9,7 @@
 
 ### deployment
 /deployment/ansible/vars.yml
+/deployment/ansible/build
 /deployment/ansible/roles/*/vars.yml
 
 ### ansible

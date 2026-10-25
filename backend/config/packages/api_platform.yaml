@@ -20,5 +20,8 @@ api_platform:
     use_symfony_listeners: true
     event_listeners_backward_compatibility_layer: false
     keep_legacy_inflector: false
+    validator:
+        query_parameter_validation: false
+        legacy_query_parameter_validation: false
     serializer:
         hydra_prefix: true

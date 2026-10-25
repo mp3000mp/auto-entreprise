@@ -12,7 +12,7 @@ export default mergeConfig(
         provider: 'v8',
         reporter: ['text', 'lcov'],
         include: [
-          'src'
+          'src/**/*.{ts,vue}'
         ],
         exclude: [
           ...coverageConfigDefaults.exclude,

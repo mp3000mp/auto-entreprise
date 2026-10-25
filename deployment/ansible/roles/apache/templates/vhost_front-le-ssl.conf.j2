@@ -3,12 +3,11 @@
 	ServerName {{ frontend_server_name }}
 	DocumentRoot "{{ app_directory }}/frontend/dist"
 
-	<Directory /var/www/{{ app_directory }}/frontend/dist/>
-		Options Indexes FollowSymLinks MultiViews
+	<Directory "{{ app_directory }}/frontend/dist/">
+		# No directory listing, no content negotiation: this is a SPA of static files.
+		Options FollowSymLinks
 		AllowOverride all
 		Require all granted
-		Order allow,deny
-		allow from all
 
 		RewriteEngine on
 		RewriteBase /

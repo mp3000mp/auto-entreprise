@@ -1,8 +1,8 @@
-version: '3'
-
 services:
   backend:
-    build: ./backend
+    build:
+      context: ./backend
+      target: dev
     ports:
       - '8000:80'
     volumes:

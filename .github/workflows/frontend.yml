@@ -45,9 +45,13 @@ jobs:
         working-directory: ${{ env.DIRECTORY }}
         run: npm run test:cov
 
+      - name: Run build
+        working-directory: ${{ env.DIRECTORY }}
+        run: npm run build
+
       - name: Upload coverage reports to Codecov
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v5
         with:
-          file: ${{ format('{0}/coverage/clover.xml', env.DIRECTORY) }}
+          files: ${{ format('{0}/coverage/clover.xml', env.DIRECTORY) }}
           flags: frontend
           token: ${{ secrets.CODECOV_TOKEN }}
