@@ -61,7 +61,18 @@ class ApiClient {
       if (options.ignoreResponse || response.status === 204) {
         return null as unknown as T
       }
-      jsonResponse = await response.json()
+      try {
+        jsonResponse = await response.json()
+      } catch {
+        // e.g. HTML error page from a proxy (502/504)
+        if (response.ok) {
+          throw { message: 'Invalid JSON response' }
+        }
+        if (response.status === 401 && this.onUnauthorizedCallback !== null) {
+          this.onUnauthorizedCallback(null)
+        }
+        throw { message: `HTTP ${response.status} ${response.statusText}`.trim() }
+      }
     }
     if (response.ok) {
       return jsonResponse

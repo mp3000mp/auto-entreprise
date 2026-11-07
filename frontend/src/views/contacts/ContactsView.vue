@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { sortAlphabetically } from '@/misc/utils'
 import { computed, onMounted, ref } from 'vue'
 import type { Ref } from 'vue'
 import { useContactStore } from '@/stores/contact'
@@ -18,7 +19,7 @@ const isLoading = ref(false)
 const isFormLoading = ref(false)
 const isFormShowing = ref(false)
 
-const companies = computed(() => companyStore.companies)
+const companies = computed(() => sortAlphabetically(companyStore.companies, (c) => c.name))
 const contacts = computed(() => contactStore.contacts)
 const deletableIds = computed(() => contactStore.deletableIds)
 const currentContact = computed(() => contactStore.currentContact)

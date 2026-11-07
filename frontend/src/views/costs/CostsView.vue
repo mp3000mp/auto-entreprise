@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { sortAlphabetically } from '@/misc/utils'
 import type { Ref } from 'vue'
 import { computed, onMounted, ref } from 'vue'
 import { useCostStore } from '@/stores/cost'
@@ -16,7 +17,7 @@ const isLoading = ref(false)
 const isFormShowing = ref(false)
 const currentCost = ref(null) as Ref<Cost | null>
 
-const costTypes = computed(() => costStore.costTypes)
+const costTypes = computed(() => sortAlphabetically(costStore.costTypes, (t) => t.label))
 const costs = computed(() => costStore.costs)
 
 const filterSearch = ref('')

@@ -32,3 +32,9 @@ export function getFileIcon(extension: string): string {
   }
   return 'file'
 }
+
+export function sortAlphabetically<T>(items: T[], getLabel: (item: T) => string): T[] {
+  return [...items].sort((a, b) =>
+    getLabel(a).localeCompare(getLabel(b), 'fr', { sensitivity: 'base' })
+  )
+}

@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { sortAlphabetically } from '@/misc/utils'
 import { computed, onMounted, ref, watch } from 'vue'
 import type { Ref } from 'vue'
 import { useOpportunityStore } from '@/stores/opportunity'
@@ -34,8 +35,10 @@ const areRelationshipsLoading = ref(false)
 const currentOpportunity = ref(getEmptyOpportunity()) as Ref<Opportunity | NewOpportunity>
 const errorMessage = ref('')
 
-const companies = computed(() => companyStore.companies)
-const meanOfPayments = computed(() => opportunityStore.meanOfPayments)
+const companies = computed(() => sortAlphabetically(companyStore.companies, (c) => c.name))
+const meanOfPayments = computed(() =>
+  sortAlphabetically(opportunityStore.meanOfPayments, (m) => m.label)
+)
 const statuses = computed(() => opportunityStore.statuses)
 
 const selectedMeanOfPaymentId = computed({

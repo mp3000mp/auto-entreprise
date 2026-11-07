@@ -44,7 +44,7 @@ onUnmounted(() => {
             <slot name="header"></slot>
             <font-awesome-icon
               :icon="['fa', 'xmark']"
-              class="cp"
+              class="cp ms-auto"
               @click.prevent="$emit('stop-showing')"
             />
           </div>

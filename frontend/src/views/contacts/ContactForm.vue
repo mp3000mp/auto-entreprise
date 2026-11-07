@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { sortAlphabetically } from '@/misc/utils'
 import { computed, onMounted, ref, watch } from 'vue'
 import type { Ref } from 'vue'
 import { useContactStore } from '@/stores/contact'
@@ -32,7 +33,7 @@ const isCompaniesLoading = ref(false)
 const currentContact = ref(getEmptyContact()) as Ref<Contact | NewContact>
 const errorMessage = ref('')
 
-const companies = computed(() => companyStore.companies)
+const companies = computed(() => sortAlphabetically(companyStore.companies, (c) => c.name))
 
 function getEmptyContact(): NewContact {
   return {

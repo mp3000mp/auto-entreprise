@@ -19,7 +19,7 @@ import Mp3000Button from '@/components/Mp3000Button.vue'
 import OpportunityFileForm from '@/views/opportunities/OpportunityFileForm.vue'
 import config from '@/misc/config'
 import { opportunityFileTypeLabels } from '@/stores/opportunity/types'
-import { getFileIcon } from '@/misc/utils'
+import { getFileIcon, sortAlphabetically } from '@/misc/utils'
 import WorkedTimeForm from '@/views/workedTimes/WorkedTimeForm.vue'
 import WorkedTimeRow from '@/views/workedTimes/WorkedTimeRow.vue'
 import type { WorkedTime } from '@/stores/workedTime/types'
@@ -44,7 +44,10 @@ const opportunityContactIds = computed(() =>
   (opportunity.value?.contacts ?? []).map((contact) => contact.id)
 )
 const notLinkedContacts = computed(() =>
-  companyContacts.value.filter((contact) => !opportunityContactIds.value.includes(contact.id))
+  sortAlphabetically(
+    companyContacts.value.filter((contact) => !opportunityContactIds.value.includes(contact.id)),
+    (contact) => `${contact.firstName} ${contact.lastName}`
+  )
 )
 const isAddContactFormShowing = ref(false)
 const opportunity = computed(() => opportunityStore.currentOpportunity)

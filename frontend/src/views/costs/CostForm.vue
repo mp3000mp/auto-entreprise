@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { sortAlphabetically } from '@/misc/utils'
 import { computed, onMounted, ref, watch } from 'vue'
 import type { Ref } from 'vue'
 import { useCostStore } from '@/stores/cost'
@@ -20,7 +21,7 @@ const isSubmitting = ref(false)
 const currentCost = ref(getEmptyCost()) as Ref<Cost | NewCost>
 const errorMessage = ref('')
 
-const costTypes = computed(() => costStore.costTypes)
+const costTypes = computed(() => sortAlphabetically(costStore.costTypes, (t) => t.label))
 
 function getEmptyCost(): NewCost {
   return {

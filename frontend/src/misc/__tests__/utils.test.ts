@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { getRandomInt, getFileIcon } from '@/misc/utils'
+import { getRandomInt, getFileIcon, sortAlphabetically } from '@/misc/utils'
 
 describe('getRandomInt', () => {
   test('returns an integer within range', () => {
@@ -61,5 +61,14 @@ describe('getFileIcon', () => {
 
   test('returns file for unknown extension', () => {
     expect(getFileIcon('unknown')).toBe('file')
+  })
+})
+
+describe('sortAlphabetically', () => {
+  test('sorts case- and accent-insensitively without mutating input', () => {
+    const items = [{ name: 'zeta' }, { name: 'Éric' }, { name: 'alpha' }, { name: 'Bravo' }]
+    const sorted = sortAlphabetically(items, (i) => i.name)
+    expect(sorted.map((i) => i.name)).toEqual(['alpha', 'Bravo', 'Éric', 'zeta'])
+    expect(items[0].name).toBe('zeta')
   })
 })
