@@ -11,6 +11,7 @@ return (new PhpCsFixer\Config())
         '@Symfony' => true,
         'array_syntax' => ['syntax' => 'short'],
         'void_return' => true,
+        'declare_strict_types' => true,
     ])
     ->setFinder($finder)
     ;

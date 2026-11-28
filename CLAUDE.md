@@ -1,16 +1,23 @@
 # CLAUDE.md
 
-Guidance for Claude Code on this repo. Human docs live in `README.md`, `CONTRIBUTING.md` and `doc/*.md`; don't duplicate them here.
+Guidance for Claude Code on this repo.
+
+- Don't duplicate the human docs (`README.md`, `CONTRIBUTING.md`, `doc/*.md`) here: this file is read at every task, so it only holds what every task needs.
 
 ## Project memory
 
-At task start, read the indexes `.claude/decisions/README.md` and `.claude/wiki/README.md`, then only the relevant pages. Write only when the user asks or after something significant (rules in each folder's README). Where does a piece of information go?
+- At task start, read the indexes `.claude/decisions/README.md` and `.claude/wiki/README.md`, then only the relevant pages: they keep the why and the traps that code and git don't, and each index line says when its page is worth opening.
+- Write there only when the user asks or after something significant (rules in each folder's README): a short, accurate memory beats an exhaustive log.
+
+Where does a piece of information go?
 
 1. Needed for every task? → this `CLAUDE.md`
 2. Work for later? → a ticket in `backlog/` (rules and skeleton in `backlog/README.md`)
 3. A choice made with the user, and its why? → `.claude/decisions/` (never change one without asking)
 4. A pitfall or non-obvious fact? → `.claude/wiki/` (fix it yourself when it turns wrong)
 5. Readable in the code or in git? → nowhere. When in doubt: nowhere.
+
+Write every rule (here or in the memory) as one bullet in the imperative, followed by its *why* and, when there is one, the trap it avoids: `- Run PHP commands as uid 1000: as root they leave root-owned files in var/ that break the tests.` A rule without its why gets applied to the letter, and "fixed" when it looks odd.
 
 ## Overview
 
@@ -22,13 +29,13 @@ Self-hosted app to run a French micro-enterprise: contacts, companies, opportuni
 | `frontend/` | Vue 3 + TypeScript, Vite 8, Pinia, Vue Router, Vitest (Node: `frontend/.nvmrc`) |
 | `deployment/` | `docker/` = dev env (backend Apache/PHP, `mariadb`, `mariadb_test`, Adminer); `ansible/` = prod deployment (see README) |
 
-`todo.txt` (gitignored) is the user's personal notepad: not a spec, don't edit it.
+- Don't edit `todo.txt` (gitignored) nor treat it as a spec: it is the user's personal notepad.
 
 ## Commands
 
 ### Backend
 
-The dev stack runs from `deployment/docker` (the repo's `backend/` is mounted on `/var/www/html`). `backend/compose.yaml` is the Symfony recipe file and is **not** used.
+- Run the dev stack from `deployment/docker` (it mounts the repo's `backend/` on `/var/www/html`): `backend/compose.yaml` is the Symfony recipe file and is **not** used.
 
 ```bash
 cd deployment/docker
@@ -39,7 +46,7 @@ docker compose exec backend bin/console doctrine:migrations:migrate -n -e test
 docker compose exec backend composer tu       # PHPUnit (purges and reloads the alice fixtures)
 ```
 
-From the host instead of the container, the test DB is on `127.0.0.1:3307`: override `DATABASE_URL` in `backend/.env.test.local`.
+- From the host instead of the container, point `DATABASE_URL` to the test DB on `127.0.0.1:3307` in `backend/.env.test.local`: `backend/.env.test` uses `mariadb_test:3306`, a Docker hostname.
 
 ### Frontend
 
@@ -54,26 +61,39 @@ npm run build               # type-check (vue-tsc) + vite build: the only real t
 
 ### Related tests
 
-Don't run the whole suite while working, nor to say you're done: run the tests related to what changed, CI runs everything. If no related test is found, too bad, CI is there.
+- Run only the tests related to what changed, not the whole suite, neither while working nor to say you're done: CI runs everything. If no related test is found, too bad, CI is there.
 - **Backend**: `src/X/Foo.php` is tested by `tests/X/FooTest.php`. So the API Platform endpoints of `src/Entity/Foo.php` are tested by `tests/Entity/FooTest.php`, the custom endpoints of `src/Controller/FooController.php` by `tests/Controller/FooControllerTest.php`. Shared base classes are named `*TestCase.php`. Run with `docker compose exec backend bin/phpunit tests/Entity/FooTest.php`.
 - **Frontend**: `src/x/Foo.vue` is tested by `src/x/__tests__/Foo.vue.test.ts`, `src/x/foo.ts` by `src/x/__tests__/foo.test.ts`; shared fixtures live in `tests/data` and `tests/utils`. Vitest finds the related tests through the import graph: `npx vitest related <changed files> --run`.
 
+### Writing tests
+
+- Reproduce a bug with a failing test before fixing it: a fix for a problem you never saw fail cannot be verified.
+- Revert-verify every new test: put the old code back for a moment and check that the test fails, with the expected error and not another one. A test that also passes on the old code protects existing behaviour, it does not prove the fix. Restore the fix and check `git diff` before going on.
+- When a fix has several parts, revert each one on its own: each part needs a test that fails without it.
+- Add or adapt tests with every behaviour change, and don't let coverage drop: untested code is code CI cannot protect, and a drop means a change slipped in without its safety net. CI prints the coverage; locally: `composer tuc` (backend), `npm run test:cov` (frontend).
+
 ### Before saying a change is done
 
-On the touched part (workflows only trigger on their own folder): the static checks CI runs, plus the related tests above.
-- **Backend**: `composer csd`, `composer ps`, migrations in test env if the schema changed, related tests
-- **Frontend**: `npm run format:check`, `npm run lint:check`, `npm run type-check`, related tests
+- Run the static checks CI runs plus the related tests above, on the touched part only: workflows only trigger on their own folder.
+  - **Backend**: `composer csd`, `composer ps`, migrations in test env if the schema changed (tests run on the test DB, which CI migrates first), related tests
+  - **Frontend**: `npm run format:check`, `npm run lint:check`, `npm run type-check` (the only real type check: Vite and Vitest just strip types), related tests
+
+### Hooks (`.claude/settings.json`, details in `.claude/hooks/checks.mjs`)
+
+- After each Edit/Write, the touched file is fixed: prettier (frontend `src/`) and eslint `--fix` (frontend), PHP CS Fixer (backend, if the container runs).
+- On Stop, if the working tree changed since the last green run: the checks above, part by part, on the changed files. A failure is sent back to you to fix (3 attempts max). If the `backend` container is not running, the backend part is skipped and the user is warned: say so in your summary too, nothing was checked on the PHP side.
 
 ## Architecture
 
 - **Backend**: standard CRUD is API Platform, declared on the entities (`#[ApiResource]` operations + serializer `#[Groups]` per `<entity>_list` / `_show` / `_write`). Controllers extending `App\Controller\AbstractController` only add what API Platform doesn't cover (delete with checks, `deletable`, sub-collections, security/2FA). `Service/Request/JsonRequestHelper` validates a body against a JSON schema of `resources/schemas/` (only used by `SecurityController` for now).
 - **Statuses**: opportunities and tenders have a status (enum-backed table) and a status log (`OpportunityStatusLog`, `TenderStatusLog`) written by the Doctrine entity listeners in `EventListener/` on persist and status change.
 - **Fixtures**: nelmio/alice YAML files in `backend/resources/fixtures/` (`app1.yml` = reference data, `app2.yml` = sample data), loaded by `AppFixtures`; controller tests reload them through `TestUtilsTrait`.
-- **Frontend**: one Pinia store per domain in `src/stores/<domain>/` (`index.ts`, `types.ts`, `dto.ts`); API calls go through `src/misc/api-client.ts`. Tests live in `__tests__/` folders next to the code (see Related tests).
+- **Frontend**: one Pinia store per domain in `src/stores/<domain>/` (`index.ts`, `types.ts`, `dto.ts`): a component finds its state by the domain name, and each piece of data has a single owner, so two stores never hold diverging copies; API calls go through `src/misc/api-client.ts`. Tests live in `__tests__/` folders next to the code (see Related tests).
 
 ## Working conventions
 
-- Conventional Commits (`feat:`, `fix:`, `perf:`, `chore:`, `refactor:`, `docs:`, `security:`).
-- **One concern per commit**: never bundle unrelated changes; split the working tree into several commits if needed.
-- Never push: it is denied in `.claude/settings.json`, the user pushes.
-- Write code in the style of the neighbouring code (PHP: `declare(strict_types=1)`, promoted constructor properties, Doctrine/Serializer attributes).
+- Write commit messages as Conventional Commits (`feat:`, `fix:`, `perf:`, `chore:`, `refactor:`, `docs:`, `security:`). The type of each commit reads at a glance in `git log`.
+- Make **one feature or fix per commit**, including what it needs to land: config, fixes required to make it pass, docs, memory and backlog updates. Split only what is unrelated (a dependency upgrade next to a feature, a drive-by refactor). Reading how a feature was built should not mean jumping between 15 commits.
+- Give **no AI attribution**: no `Co-Authored-By` trailer and no credit to Claude, Anthropic or any other AI tool, anywhere: code, commit messages, pull request titles and bodies, comments. The git history is not an advertising space.
+- Never push: it is denied in `.claude/settings.json`, the user pushes. The user reviews before publishing.
+- Code conventions not enforced by a tool: constructor properties are promoted, Doctrine and Serializer mapping are attributes (`declare(strict_types=1)` is enforced by PHP CS Fixer).
