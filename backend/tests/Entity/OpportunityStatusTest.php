@@ -2,9 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Controller;
+namespace App\Tests\Entity;
 
-class OpportunityStatusConrtollerTest extends AbstractController
+use App\Tests\Controller\AbstractControllerTestCase;
+
+class OpportunityStatusTest extends AbstractControllerTestCase
 {
     public function testOpportunityStatusIndex(): void
     {

@@ -9,7 +9,7 @@ use App\Enum\OpportunityFileTypeEnum;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
-class OpportunityFileControllerTest extends AbstractController
+class OpportunityFileControllerTest extends AbstractControllerTestCase
 {
     public function testFetchOpportunityFile(): void
     {

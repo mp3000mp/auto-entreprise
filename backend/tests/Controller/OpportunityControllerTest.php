@@ -14,7 +14,7 @@ use App\Entity\Tender;
 use App\Enum\MeanOfPaymentEnum;
 use App\Enum\OpportunityStatusEnum;
 
-class OpportunityControllerTest extends AbstractController
+class OpportunityControllerTest extends AbstractControllerTestCase
 {
     public function testOpportunityIndex(): void
     {

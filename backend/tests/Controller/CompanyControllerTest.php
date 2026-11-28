@@ -8,7 +8,7 @@ use App\Entity\Company;
 use App\Entity\Contact;
 use App\Entity\Opportunity;
 
-class CompanyControllerTest extends AbstractController
+class CompanyControllerTest extends AbstractControllerTestCase
 {
     public function testCompanyIndex(): void
     {

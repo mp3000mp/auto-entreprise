@@ -2,9 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Controller;
+namespace App\Tests\Entity;
 
-class CostTypeControllerTest extends AbstractController
+use App\Tests\Controller\AbstractControllerTestCase;
+
+class CostTypeTest extends AbstractControllerTestCase
 {
     public function testCostTypeIndex(): void
     {

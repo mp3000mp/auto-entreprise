@@ -6,7 +6,7 @@ namespace App\Tests\Controller;
 
 use App\Entity\User;
 
-class SecurityControllerTest extends AbstractController
+class SecurityControllerTest extends AbstractControllerTestCase
 {
     public function testLogin(): void
     {

@@ -2,13 +2,14 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Controller;
+namespace App\Tests\Entity;
 
 use App\Entity\Opportunity;
 use App\Entity\User;
 use App\Entity\WorkedTime;
+use App\Tests\Controller\AbstractControllerTestCase;
 
-class WorkedTimeControllerTest extends AbstractController
+class WorkedTimeTest extends AbstractControllerTestCase
 {
     public function testWorkedTimeAdd(): void
     {

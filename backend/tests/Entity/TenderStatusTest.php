@@ -2,9 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Controller;
+namespace App\Tests\Entity;
 
-class TenderStatusControllerTest extends AbstractController
+use App\Tests\Controller\AbstractControllerTestCase;
+
+class TenderStatusTest extends AbstractControllerTestCase
 {
     public function testTenderStatusIndex(): void
     {

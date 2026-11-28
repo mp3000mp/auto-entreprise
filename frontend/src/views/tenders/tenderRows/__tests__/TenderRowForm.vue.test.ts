@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import Component from '@/views/tenders/tenderRows/tenderRowForm.vue'
+import Component from '@/views/tenders/tenderRows/TenderRowForm.vue'
 import { mount } from '@vue/test-utils'
 import { createTestingPinia } from '@pinia/testing'
 import { vi } from 'vitest'

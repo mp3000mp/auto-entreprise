@@ -11,7 +11,7 @@ use App\Entity\TenderStatus;
 use App\Entity\TenderStatusLog;
 use App\Enum\TenderStatusEnum;
 
-class TenderControllerTest extends AbstractController
+class TenderControllerTest extends AbstractControllerTestCase
 {
     public function testTenderIndex(): void
     {

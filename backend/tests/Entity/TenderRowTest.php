@@ -2,12 +2,13 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Controller;
+namespace App\Tests\Entity;
 
 use App\Entity\Tender;
 use App\Entity\TenderRow;
+use App\Tests\Controller\AbstractControllerTestCase;
 
-class TenderRowControllerTest extends AbstractController
+class TenderRowTest extends AbstractControllerTestCase
 {
     public function testTenderRowAdd(): void
     {

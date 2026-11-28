@@ -2,9 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Controller;
+namespace App\Tests\Entity;
 
-class MeanOfPaymentControllerTest extends AbstractController
+use App\Tests\Controller\AbstractControllerTestCase;
+
+class MeanOfPaymentTest extends AbstractControllerTestCase
 {
     public function testMeanOfPaymentIndex(): void
     {

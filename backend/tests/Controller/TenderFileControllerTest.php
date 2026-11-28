@@ -9,7 +9,7 @@ use App\Enum\TenderFileTypeEnum;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
-class TenderFileControllerTest extends AbstractController
+class TenderFileControllerTest extends AbstractControllerTestCase
 {
     public function testFetchTenderFile(): void
     {

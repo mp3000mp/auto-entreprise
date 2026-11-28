@@ -2,9 +2,11 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Controller;
+namespace App\Tests\Entity;
 
-class UserControllerTest extends AbstractController
+use App\Tests\Controller\AbstractControllerTestCase;
+
+class UserTest extends AbstractControllerTestCase
 {
     public function testUserIndex(): void
     {

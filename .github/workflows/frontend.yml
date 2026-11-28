@@ -22,10 +22,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Use Node.js 22
+      - name: Use Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22.x
+          node-version-file: frontend/.nvmrc
           cache: 'npm'
           cache-dependency-path: frontend/package-lock.json
 
@@ -39,7 +39,7 @@ jobs:
 
       - name: Run lint
         working-directory: ${{ env.DIRECTORY }}
-        run: npm run lint
+        run: npm run lint:check
 
       - name: Run tests
         working-directory: ${{ env.DIRECTORY }}
