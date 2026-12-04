@@ -32,6 +32,8 @@ const relatedPhpTests = (files) => {
       if (existsSync(join(root, 'backend', t))) tests.add(t)
     }
   }
+  // a route (controller or API resource) or an access rule changed: the guard rail on public routes
+  if (files.some((f) => /^src\/(Controller|Entity)\//.test(f) || f === 'config/packages/security.yaml')) tests.add('tests/Security/AccessControlTest.php')
   return [...tests]
 }
 

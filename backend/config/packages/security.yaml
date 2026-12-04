@@ -48,7 +48,7 @@ security:
         - { path: ^/api/logout, role: PUBLIC_ACCESS }
         - { path: ^/api/ping,   role: PUBLIC_ACCESS }
         - { path: ^/api/docs,   role: PUBLIC_ACCESS }
-        - { path: ^/api/2fa,    role: PUBLIC_ACCESS }
+        - { path: ^/api/2fa$,   role: PUBLIC_ACCESS }
         - { path: ^/api,        role: IS_AUTHENTICATED_FULLY }
 
 when@test:
