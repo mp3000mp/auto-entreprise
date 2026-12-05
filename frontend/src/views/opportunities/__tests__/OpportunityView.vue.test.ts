@@ -7,7 +7,7 @@ import { initOpportunity, initEmptyOpportunity } from '@tests/data/opportunity'
 import { useOpportunityStore } from '@/stores/opportunity'
 import { useTenderStore } from '@/stores/tender'
 import { useRouter, type Router } from 'vue-router'
-import { initTenderStatuses } from '../../../../tests/data/tender'
+import { initTenderStatuses } from '@tests/data/tender'
 
 vi.mock('vue-router')
 const stubs = ['font-awesome-icon', 'router-link']

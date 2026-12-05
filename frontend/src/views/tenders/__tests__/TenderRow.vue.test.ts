@@ -5,7 +5,7 @@ import { createTestingPinia } from '@pinia/testing'
 import { vi } from 'vitest'
 import { useTenderStore } from '@/stores/tender'
 import { initTenders } from '@tests/data/tender'
-import { initOpportunity } from '../../../../tests/data/opportunity'
+import { initOpportunity } from '@tests/data/opportunity'
 
 const stubs = ['font-awesome-icon', 'router-link']
 

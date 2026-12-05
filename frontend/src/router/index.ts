@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import UsersView from '../views/users/UsersView.vue'
-import LoginView from '../views/security/LoginView.vue'
+import UsersView from '@/views/users/UsersView.vue'
+import LoginView from '@/views/security/LoginView.vue'
 
 import apiClient from '@/misc/api-client'
 

@@ -6,8 +6,8 @@ import { vi } from 'vitest'
 import Mp3000Button from '@/components/Mp3000Button.vue'
 import { useWorkedTimeStore } from '@/stores/workedTime'
 import { initEmptyOpportunity } from '@tests/data/opportunity'
-import dayjs from '../../../misc/dayjs'
-import { setMidnight } from '../../../../tests/utils/dayjs'
+import dayjs from '@/misc/dayjs'
+import { setMidnight } from '@tests/utils/dayjs'
 
 const stubs = ['font-awesome-icon']
 

@@ -93,7 +93,7 @@ npm run build               # type-check (vue-tsc) + vite build: the only real t
 - **Public routes**: list a route reachable without login in `PUBLIC` of `tests/Security/AccessControlTest.php`, in the same change as its `access_control` rule: the test fails on any public route nobody listed, which is how a rule missing its `$` gets caught.
 - **Statuses**: opportunities and tenders have a status (enum-backed table) and a status log (`OpportunityStatusLog`, `TenderStatusLog`) written by the Doctrine entity listeners in `EventListener/` on persist and status change.
 - **Fixtures**: nelmio/alice YAML files in `backend/resources/fixtures/` (`app1.yml` = reference data, `app2.yml` = sample data), loaded by `AppFixtures`; controller tests reload them through `TestUtilsTrait`.
-- **Frontend**: one Pinia store per domain in `src/stores/<domain>/` (`index.ts`, `types.ts`, `dto.ts`): a component finds its state by the domain name, and each piece of data has a single owner, so two stores never hold diverging copies; API calls go through `src/misc/api-client.ts`. Tests live in `__tests__/` folders next to the code (see Related tests).
+- **Frontend**: one Pinia store per domain in `src/stores/<domain>/` (`index.ts`, `types.ts`, `dto.ts`): a component finds its state by the domain name, and each piece of data has a single owner, so two stores never hold diverging copies; API calls go through `src/misc/api-client.ts`, called by the stores and never by views or components (ESLint `no-restricted-imports`): otherwise a view would fetch data a store already owns. Tests live in `__tests__/` folders next to the code (see Related tests).
 
 ## Big changes
 

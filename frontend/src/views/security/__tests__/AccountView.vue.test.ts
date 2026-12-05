@@ -4,7 +4,7 @@ import { mount } from '@vue/test-utils'
 import { createTestingPinia } from '@pinia/testing'
 import { useSecurityStore } from '@/stores/security'
 import { initUsers } from '@tests/data/user'
-import Mp3000Button from '../../../components/Mp3000Button.vue'
+import Mp3000Button from '@/components/Mp3000Button.vue'
 
 const stubs = ['font-awesome-icon']
 
