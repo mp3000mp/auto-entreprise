@@ -81,6 +81,12 @@ jobs:
         env:
           DATABASE_URL: mysql://${{ env.DB_USER }}:${{ env.DB_PASSWORD }}@mariadb_test:3306/${{ env.DB_NAME }}?serverVersion=mariadb-11.4.0
 
+      - name: Check the schema matches the mapping
+        working-directory: ${{ env.DIRECTORY }}
+        run: php bin/console doctrine:schema:validate --no-interaction -e test
+        env:
+          DATABASE_URL: mysql://${{ env.DB_USER }}:${{ env.DB_PASSWORD }}@mariadb_test:3306/${{ env.DB_NAME }}?serverVersion=mariadb-11.4.0
+
       - name: Exec tests
         working-directory: ${{ env.DIRECTORY }}
         run: composer tuci
