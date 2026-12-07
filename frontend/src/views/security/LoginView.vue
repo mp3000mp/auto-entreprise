@@ -71,6 +71,7 @@ onMounted(async () => {
       <template v-if="twoFactorAuthRequired">
         <input
           v-model="twoFactorAuthCode"
+          ref="twoFactorAuthInput"
           @keyup.enter="twoFactorAuth"
           class="form-control"
           type="text"

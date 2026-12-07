@@ -1,6 +1,6 @@
 import { describe, expect, test, vi } from 'vitest'
 import Component from '@/views/security/LoginView.vue'
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
 import { createTestingPinia } from '@pinia/testing'
 import { useSecurityStore } from '@/stores/security'
 import { createRouter, createMemoryHistory } from 'vue-router'
@@ -175,5 +175,27 @@ describe('LoginView.vue', () => {
 
     const store = useSecurityStore()
     expect(store.twoFactorAuth).toHaveBeenCalledWith('123456')
+  })
+
+  test('focuses the 2FA code once the password is accepted', async () => {
+    const wrapper = mount(Component, {
+      attachTo: document.body,
+      global: {
+        plugins: [createTestingPinia({ createSpy: vi.fn, stubActions: true }), createTestRouter()],
+        stubs
+      }
+    })
+    const store = useSecurityStore()
+    vi.mocked(store.login).mockImplementation(async () => {
+      store.twoFactorAuthRequired = true
+    })
+
+    await wrapper.find('input[placeholder="Username"]').setValue('user')
+    await wrapper.find('input[type="password"]').setValue('secret')
+    await wrapper.find('button').trigger('click')
+    await flushPromises()
+
+    expect(document.activeElement).toBe(wrapper.find('input[placeholder="Code"]').element)
+    wrapper.unmount()
   })
 })
