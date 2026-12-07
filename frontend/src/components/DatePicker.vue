@@ -21,7 +21,8 @@ const value = computed({
     return props.modelValue ? new Date(props.modelValue.format('YYYY-MM-DD')) : null
   },
   set(value) {
-    emit('update:modelValue', dayjs(value))
+    // the clear icon gives null: dayjs(null) would be an invalid date, sent as "Invalid Date"
+    emit('update:modelValue', value ? dayjs(value) : null)
   }
 })
 </script>

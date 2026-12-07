@@ -22,4 +22,16 @@ describe('DatePicker.vue', () => {
     expect(dayjs.isDayjs(emittedArg)).toBeTruthy()
     expect(emittedArg.format('YYYY-MM-DD')).toEqual('2023-12-15')
   })
+
+  test('emits null when the date is cleared', async () => {
+    const wrapper = mount(Component, {
+      props: {
+        modelValue: dayjs('2023-11-15')
+      }
+    })
+    // what vue-datepicker's clear icon emits
+    await wrapper.findComponent(VueDatePicker).vm.$emit('update:model-value', null)
+
+    expect(wrapper.emitted('update:modelValue')).toEqual([[null]])
+  })
 })
