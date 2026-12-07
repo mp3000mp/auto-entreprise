@@ -53,10 +53,11 @@ docker compose exec backend composer tu       # PHPUnit (purges and reloads the 
 ```bash
 cd frontend
 npm run dev
-npm run format:check        # prettier on src/; `format` to fix
+npm run format:check        # prettier on src/ and .storybook/; `format` to fix
 npm run lint                # eslint --fix (`lint:check` = what CI runs)
 npm run test:unit -- --run
 npm run build               # type-check (vue-tsc) + vite build: the only real type check
+npm run storybook           # component gallery on :6006 (stories next to components)
 ```
 
 ### Related tests
@@ -83,7 +84,7 @@ npm run build               # type-check (vue-tsc) + vite build: the only real t
 
 ### Hooks (`.claude/settings.json`, details in `.claude/hooks/checks.mjs`)
 
-- After each Edit/Write, the touched file is fixed: prettier (frontend `src/`) and eslint `--fix` (frontend), PHP CS Fixer (backend, if the container runs).
+- After each Edit/Write, the touched file is fixed: prettier (frontend `src/` and `.storybook/`) and eslint `--fix` (frontend), PHP CS Fixer (backend, if the container runs).
 - On Stop, if the working tree changed since the last green run: the checks above, part by part, on the changed files. A failure is sent back to you to fix (3 attempts max). If the `backend` container is not running, the backend part is skipped and the user is warned: say so in your summary too, nothing was checked on the PHP side.
 - Let the Stop hook run these checks when you finish: run them yourself only to iterate, or when the hook skipped a step or hooks are off. Run by hand just before finishing, they run twice.
 

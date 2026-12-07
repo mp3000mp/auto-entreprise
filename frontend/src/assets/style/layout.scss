@@ -25,7 +25,7 @@ h2 {
   .main-nav-icon {
     display: none;
     cursor: pointer;
-    font-size: 200%;
+    font-size: 200%; // the burger icon, relative to the nav: not a step of the type scale
     position: absolute;
     right: 0;
   }

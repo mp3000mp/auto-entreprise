@@ -213,6 +213,6 @@ async function checkTwoFactorCheck() {
 
 <style lang="scss">
 .qr-code {
-  width: 250px;
+  width: 250px; // big enough to scan, a layout value of this screen
 }
 </style>

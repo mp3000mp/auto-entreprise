@@ -27,3 +27,19 @@ npm run build          # vue-tsc (type-check) + vite build
 ```
 
 `npm run type-check` (vue-tsc) est le seul vrai contrôle des types : Vite et Vitest se contentent de les retirer.
+
+Design system
+-------------
+
+Les valeurs visuelles (couleurs, tailles, espacements) se décident dans un seul fichier,
+`src/assets/style/bootstrap/vars-override.scss` (variables Bootstrap) ; vues et composants les
+citent via les utilitaires Bootstrap ou les propriétés CSS `--bs-*`, jamais en dur. Les composants
+partagés sont dans `src/components/`, chacun avec sa story (`Foo.stories.ts` à côté).
+
+La galerie Storybook montre chaque composant dans tous ses états, avec ses props, événements et
+slots, et une page « Design/Tokens » pour la palette, la typographie et les espacements :
+
+```shell
+npm run storybook          # http://localhost:6006
+npm run build-storybook    # version statique dans storybook-static/ (pas lancé en CI)
+```

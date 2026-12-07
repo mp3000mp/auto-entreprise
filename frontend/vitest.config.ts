@@ -17,6 +17,7 @@ export default mergeConfig(
         exclude: [
           ...coverageConfigDefaults.exclude,
           '*.config.ts',
+          'src/**/*.stories.ts',
         ],
       },
     }

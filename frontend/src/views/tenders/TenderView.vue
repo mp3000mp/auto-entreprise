@@ -290,6 +290,7 @@ onMounted(async () => {
 table {
   .total {
     font-weight: bold;
+    // the total row's rule, a layout value of this table
     border-top-width: 3px;
     border-bottom-width: 3px;
   }

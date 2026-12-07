@@ -5,6 +5,8 @@ import { join } from 'node:path'
 import { bin, ext, root, run } from './lib.mjs'
 
 const LINTABLE = ['.ts', '.vue', '.js', '.mjs']
+// files prettier enforces (`format:check`), relative to frontend/
+const isFormatted = (f) => f.startsWith('src/') || f.startsWith('.storybook/')
 
 const DC = ['compose', '-f', 'deployment/docker/docker-compose.yml']
 const inBackend = (label, ...args) => ({ label, cmd: 'docker', args: [...DC, 'exec', '-T', 'backend', ...args] })
@@ -67,16 +69,17 @@ export const parts = [
     name: 'frontend',
     dir: 'frontend',
     format: (f) => [
-      // prettier is only enforced on src/ (`format:check`)
-      f.startsWith('src/') && { label: 'prettier', cmd: bin('frontend', 'prettier'), args: ['--write', '--ignore-unknown', f], cwd: 'frontend' },
+      // prettier is only enforced on src/ and .storybook/ (`format:check`)
+      isFormatted(f) && { label: 'prettier', cmd: bin('frontend', 'prettier'), args: ['--write', '--ignore-unknown', f], cwd: 'frontend' },
       LINTABLE.includes(ext(f)) && { label: 'eslint --fix', cmd: bin('frontend', 'eslint'), args: ['--fix', f], cwd: 'frontend' },
     ].filter(Boolean),
     check: (files) => {
       const src = files.filter((f) => f.startsWith('src/'))
+      const formatted = files.filter(isFormatted)
       const lint = files.filter((f) => LINTABLE.includes(ext(f)))
       const types = lint.length > 0 || files.some((f) => /^(tsconfig.*\.json|package\.json|env\.d\.ts)$/.test(f))
       return [
-        src.length && { label: 'prettier', cmd: bin('frontend', 'prettier'), args: ['--check', '--ignore-unknown', ...src], cwd: 'frontend' },
+        formatted.length && { label: 'prettier', cmd: bin('frontend', 'prettier'), args: ['--check', '--ignore-unknown', ...formatted], cwd: 'frontend' },
         lint.length && { label: 'eslint', cmd: bin('frontend', 'eslint'), args: lint, cwd: 'frontend' },
         // types cross files: always the full type-check
         types && { label: 'type-check', cmd: 'npm', args: ['run', 'type-check'], cwd: 'frontend' },

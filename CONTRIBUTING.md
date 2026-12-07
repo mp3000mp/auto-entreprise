@@ -35,6 +35,12 @@ npm install
 npm run dev
 ```
 
+Browse the shared components and design tokens (Storybook, see `doc/frontend.md`):
+
+```sh
+npm run storybook
+```
+
 Run tests:
 
 ```sh

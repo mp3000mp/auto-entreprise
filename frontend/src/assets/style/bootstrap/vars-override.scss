@@ -1,7 +1,19 @@
+// The only file where a design value is decided: every colour, font size or spacing of the app
+// comes from a Bootstrap variable set here (or left to its default). Views and components cite
+// them through Bootstrap's utilities or its `--bs-*` custom properties, never as a literal, so a
+// change here reaches every screen and the Storybook gallery at once.
+//
+// Read before Bootstrap's own variables: only plain values here. A token of ours that needs a
+// Bootstrap value (`$spacer`, `$gray-*`) goes in a file imported after `bootstrap/scss/variables`,
+// emitted as an `--ae-*` custom property after `bootstrap/scss/root`: SFC styles do not see SCSS
+// variables (nothing is injected into them), but they see custom properties.
+
+// Palette: one, the brand's amber; state colours (success, danger…) are Bootstrap's
 $primary: #a56702;
 
 $link-color-dark: $primary;
 
+// Density: a back-office app, controls and alerts are tighter than Bootstrap's defaults
 $input-btn-padding-y: 0.2rem;
 $input-btn-padding-x: 0.4rem;
 

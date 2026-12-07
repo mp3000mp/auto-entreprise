@@ -33,6 +33,7 @@ th {
   }
 
   span {
+    // layout values of this badge, relative to the header: not steps of the type scale
     &.sort-priority {
       font-size: 50%;
       position: relative;

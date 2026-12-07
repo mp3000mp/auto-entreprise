@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import VueDatePicker from '@vuepic/vue-datepicker'
+import '@vuepic/vue-datepicker/dist/main.css'
 import type { Dayjs } from 'dayjs'
 import { computed } from 'vue'
 import dayjs from '@/misc/dayjs'

@@ -122,6 +122,7 @@ onMounted(async () => {
   align-items: center;
 }
 .login-input {
+  // layout of this one screen, not design tokens
   width: 500px;
   max-width: 95%;
   padding: 10px;
