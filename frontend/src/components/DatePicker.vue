@@ -9,12 +9,19 @@ const emit = defineEmits(['update:modelValue'])
 const props = withDefaults(
   defineProps<{
     disabled?: boolean
+    /** Gives the input the id `dp-input-<id>`, for a label's `for`. */
+    id?: string
     modelValue: Dayjs | null
   }>(),
   {
-    disabled: false
+    disabled: false,
+    id: undefined
   }
 )
+
+// With an id, a <label for> names the input: the picker's own aria-label ("Datepicker input",
+// in English) would win over it, so it goes
+const ariaLabels = computed(() => (props.id ? { input: undefined } : {}))
 
 const value = computed({
   get() {
@@ -30,6 +37,8 @@ const value = computed({
 <template>
   <vue-date-picker
     v-model="value"
+    :uid="id"
+    :aria-labels="ariaLabels"
     :disabled="disabled"
     :enable-time-picker="false"
     format="dd/MM/yyyy"

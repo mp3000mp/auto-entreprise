@@ -34,4 +34,18 @@ describe('DatePicker.vue', () => {
 
     expect(wrapper.emitted('update:modelValue')).toEqual([[null]])
   })
+
+  test('names its input after the id, for a label', async () => {
+    const wrapper = mount(Component, { props: { modelValue: null, id: 'sent-at' } })
+
+    expect(wrapper.find('input').attributes('id')).toBe('dp-input-sent-at')
+    expect(wrapper.find('input').attributes('aria-label')).toBeUndefined()
+  })
+
+  test('keeps the picker own aria-label when no label names it', async () => {
+    const wrapper = mount(Component, { props: { modelValue: null } })
+
+    expect(wrapper.find('input').attributes('id')).toBeUndefined()
+    expect(wrapper.find('input').attributes('aria-label')).toBe('Datepicker input')
+  })
 })

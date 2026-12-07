@@ -28,4 +28,4 @@ Keep it as short as the topic allows: an `idea` can stop at Problem; a `ready` t
 
 ## Tickets
 
-None yet.
+- [2026-12-08-accessible-modal.md](2026-12-08-accessible-modal.md): modals announced as dialogs, close cross usable from the keyboard
