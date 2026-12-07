@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import Component from '@/views/tenders/TenderForm.vue'
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
 import { createTestingPinia } from '@pinia/testing'
 import { vi } from 'vitest'
 import Mp3000Button from '@/components/Mp3000Button.vue'
@@ -60,5 +60,36 @@ describe('TenderForm.vue', () => {
       canceledAt: null,
       comments: ''
     })
+  })
+
+  test('sends comments as text', async () => {
+    const wrapper = mount(Component, {
+      props: {
+        tender: null,
+        opportunity: initOpportunities(false)[0],
+        isShowing: true
+      },
+      global: {
+        plugins: [
+          createTestingPinia({
+            createSpy: vi.fn,
+            stubActions: true,
+            initialState: { tender: { statuses: initTenderStatuses() } }
+          })
+        ],
+        stubs
+      }
+    })
+    await flushPromises() // onMounted resets the form once the statuses are there
+
+    await wrapper.findAll('input[type=number]')[0].setValue(150)
+    const commentsGroup = wrapper
+      .findAll('.form-group')
+      .find((group) => group.find('label').text() === 'Commentaires')!
+    await commentsGroup.find('input, textarea').setValue('Relancer en janvier')
+    await wrapper.findAllComponents(Mp3000Button)[1].find('button').trigger('click')
+
+    const store = useTenderStore()
+    expect(vi.mocked(store.add).mock.calls[0][0].comments).toBe('Relancer en janvier')
   })
 })

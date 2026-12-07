@@ -145,12 +145,7 @@ onMounted(async () => {
       </div>
       <div class="form-group">
         <label>Commentaires</label>
-        <input
-          type="number"
-          class="form-control"
-          v-model="currentTender.comments"
-          :disabled="isSubmitting"
-        />
+        <textarea class="form-control" v-model="currentTender.comments" :disabled="isSubmitting" />
       </div>
     </template>
     <template v-slot:footer>
